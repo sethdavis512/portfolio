@@ -117,7 +117,7 @@ export const resume: Resume = {
                     title: 'Software Engineer (Contract)',
                     dates: 'May 2026 – Present',
                     bullets: [
-                        'Building SparkEd, an executive function learning management system, and its Teaching Log API',
+                        'Building a new learning platform and its API',
                         'Built its Base UI component library from Figma, plus accessibility audits and weekly Lighthouse scans',
                         "Designed the team's ticket-to-PR agent workflow with worktrees, TDD, standards review, and human gates",
                         'Led LaunchDarkly enablement; moved shared libraries to pnpm workspaces and GitHub Actions publishing'
