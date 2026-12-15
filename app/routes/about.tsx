@@ -8,7 +8,7 @@ import { Button } from '~/components/Button';
 import { CONTACT_EMAIL } from '~/constants';
 
 const HEADSHOT_URL =
-    'https://res.cloudinary.com/setholito/image/upload/c_fill,f_auto,q_auto,w_800,h_800/v1793725343/portfolio/seth-davis-headshot.jpg';
+    'https://res.cloudinary.com/setholito/image/upload/c_fill,f_auto,q_auto,w_1024,h_1024/v1/portfolio/seth-davis-portrait-2026-12.jpg';
 
 export function meta() {
     return generateRouteMeta({
@@ -38,9 +38,9 @@ export default function AboutRoute({ loaderData }: Route.ComponentProps) {
                 </div>
                 <img
                     src={HEADSHOT_URL}
-                    alt="Seth Davis smiling, wearing a gray shirt and tie"
-                    width={800}
-                    height={800}
+                    alt="Seth Davis in a navy sweater, sitting at a wooden desk with his hands folded"
+                    width={1024}
+                    height={1024}
                     className="aspect-square w-full max-w-md rounded-md object-cover lg:justify-self-end"
                 />
             </div>
