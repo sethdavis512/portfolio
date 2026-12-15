@@ -2,8 +2,6 @@ import { redirect } from 'react-router';
 import { tils } from '~/content';
 import { MdxContent } from '~/components/MdxContent';
 import type { Route } from './+types/til-detail';
-import { Heading } from '~/components/Heading';
-import { Tag } from '~/components/Tag';
 import { generateRouteMeta } from '~/utils/seo';
 
 export function meta({ loaderData }: Route.MetaArgs) {
@@ -43,24 +41,13 @@ export default function TILDetailRoute({ loaderData }: Route.ComponentProps) {
 
     return (
         <>
-            <div className="mb-8 border-b border-zinc-200 dark:border-zinc-800 pb-6">
-                <span className="text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 block mb-3">
-                    TIL · Field note
-                </span>
-                <Heading as="h1" size="1" className="mb-2">
-                    {loaderData.post.title}
-                </Heading>
+            <header className="pb-12 pt-8 sm:pt-14">
+                <h1 className="display-lg max-w-[22ch] text-zinc-50">{loaderData.post.title}</h1>
                 {loaderData.post.tags.length > 0 && (
-                    <ul className="flex gap-2 mt-4">
-                        {loaderData.post.tags.map((tag) => (
-                            <li key={tag}>
-                                <Tag>{tag}</Tag>
-                            </li>
-                        ))}
-                    </ul>
+                    <p className="mt-5 text-lg text-zinc-400">{loaderData.post.tags.join(', ')}</p>
                 )}
-            </div>
-            <div className="mb-8">
+            </header>
+            <div className="pb-24 sm:pb-32">
                 <MdxContent Component={lookup.item.body} />
             </div>
         </>

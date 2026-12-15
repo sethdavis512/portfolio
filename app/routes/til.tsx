@@ -1,10 +1,9 @@
 import { Form, Link, useSearchParams } from 'react-router';
 import { tils as tilCollection } from '~/content';
 import type { Route } from './+types/til';
-import { Linky } from '~/components/Linky';
-import { Card } from '~/components/Card';
-import { Tag, tagVariants } from '~/components/Tag';
-import { Heading } from '~/components/Heading';
+import { EntryList } from '~/components/EntryList';
+import { PageHeader } from '~/components/PageHeader';
+import { tagVariants } from '~/components/Tag';
 import { generateRouteMeta } from '~/utils/seo';
 import { cx } from '~/cva.config';
 
@@ -65,20 +64,12 @@ export default function TILRoute({ loaderData }: Route.ComponentProps) {
 
     return (
         <>
-            <div className="flex items-baseline justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3 mb-4">
-                <Heading as="h1" className="mb-0">
-                    TIL
-                </Heading>
-                <span className="text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400">
-                    Field notes
-                </span>
-            </div>
-            <p className="text-zinc-600 dark:text-zinc-400 mb-8">
-                Short things I have learned: snippets, discoveries, and quick
-                explanations.
-            </p>
+            <PageHeader
+                title="TIL"
+                lead="Short things I have learned: snippets, discoveries, and quick explanations."
+            />
             {loaderData.allTags.length > 0 && (
-                <Form method="get" className="mb-6">
+                <Form method="get" className="mb-14">
                     <fieldset className="flex flex-wrap gap-2">
                         <legend className="sr-only">Filter TILs by topic</legend>
                         <button
@@ -129,89 +120,54 @@ export default function TILRoute({ loaderData }: Route.ComponentProps) {
                     </fieldset>
                 </Form>
             )}
-            <div className="flex flex-col gap-3">
-                {pagedPosts.length > 0 ? (
-                    pagedPosts.map((post) => (
-                        <Linky
-                            key={post.id}
-                            to={`/til/${post.slug}`}
-                            className="block no-underline hover:bg-transparent hover:text-current dark:hover:text-current"
-                        >
-                            <Card className="w-full group transition-shadow duration-150 hover:border-primary-500/60">
-                                <div className="flex items-start justify-between gap-4">
-                                    <div className="flex-1 min-w-0">
-                                        <Heading as="h3" size="4">
-                                            {post.title}
-                                        </Heading>
-                                        {post.excerpt && (
-                                            <p className="text-zinc-600 dark:text-zinc-400 text-sm mt-1 line-clamp-2">
-                                                {post.excerpt}
-                                            </p>
-                                        )}
-                                        {post.tags && post.tags.length > 0 && (
-                                            <ul className="flex flex-wrap gap-2 mt-3">
-                                                {post.tags.map((tag) => (
-                                                    <li key={tag.id}>
-                                                        <Tag>{tag.name}</Tag>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        )}
-                                    </div>
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        className="w-4 h-4 text-zinc-600 group-hover:text-zinc-400 group-hover:translate-x-0.5 transition-all duration-200 shrink-0 mt-0.5"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                        strokeWidth={2}
-                                    >
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                                    </svg>
-                                </div>
-                            </Card>
-                        </Linky>
-                    ))
-                ) : activeTopic ? (
-                    <p className="text-zinc-600 dark:text-zinc-400">
-                        No TILs tagged <code>{activeTopic}</code> yet.
-                    </p>
-                ) : (
-                    <p className="text-zinc-600 dark:text-zinc-400">
-                        Nothing here yet. Check back soon.
-                    </p>
-                )}
-            </div>
+            {pagedPosts.length > 0 ? (
+                <EntryList
+                    entries={pagedPosts.map((post) => ({
+                        key: post.id,
+                        to: `/til/${post.slug}`,
+                        title: post.title,
+                        summary: post.excerpt,
+                        meta: post.tags.map((tag) => tag.name).join(', ')
+                    }))}
+                />
+            ) : activeTopic ? (
+                <p className="text-lg">
+                    No TILs tagged <code>{activeTopic}</code> yet.
+                </p>
+            ) : (
+                <p className="text-lg">Nothing here yet. Check back soon.</p>
+            )}
             {totalPages > 1 && (
                 <nav
                     aria-label="Pagination"
-                    className="mt-8 flex items-center justify-between"
+                    className="mb-24 mt-16 flex items-center justify-between text-lg"
                 >
                     {currentPage > 1 ? (
                         <Link
                             to={pageHref(currentPage - 1)}
-                            className="text-xs font-medium tracking-wide text-zinc-700 dark:text-zinc-300 hover:text-primary-700 dark:hover:text-primary-300 px-2 py-1"
+                            className="underline decoration-primary-500/60 underline-offset-4 hover:decoration-primary-400 py-1"
                         >
-                            ← Newer
+                            Newer
                         </Link>
                     ) : (
                         <span />
                     )}
-                    <span className="text-xs font-medium tracking-wide text-zinc-500">
+                    <span className="text-zinc-400">
                         Page {currentPage} of {totalPages}
                     </span>
                     {currentPage < totalPages ? (
                         <Link
                             to={pageHref(currentPage + 1)}
-                            className="text-xs font-medium tracking-wide text-zinc-700 dark:text-zinc-300 hover:text-primary-700 dark:hover:text-primary-300 px-2 py-1"
+                            className="underline decoration-primary-500/60 underline-offset-4 hover:decoration-primary-400 py-1"
                         >
-                            Older →
+                            Older
                         </Link>
                     ) : (
                         <span />
                     )}
                 </nav>
             )}
+            {totalPages <= 1 && <div className="pb-24" />}
         </>
     );
 }

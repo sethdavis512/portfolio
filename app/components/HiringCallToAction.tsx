@@ -1,6 +1,4 @@
 import { Button } from '~/components/Button';
-import { Card } from '~/components/Card';
-import { Heading } from '~/components/Heading';
 import { cx } from '~/cva.config';
 
 type Props = {
@@ -9,27 +7,24 @@ type Props = {
 
 export function HiringCallToAction({ className }: Props) {
     return (
-        <Card className={cx('overflow-hidden bg-zinc-50 dark:bg-zinc-900', className)}>
-            <div className="flex flex-col gap-4 p-6 md:flex-row md:items-center md:justify-between">
-                <div className="space-y-2">
-                    <Heading as="h2" size="4">
-                        Hiring a senior frontend engineer?
-                    </Heading>
-                    <p className="text-sm text-zinc-600 dark:text-zinc-300">
-                        I'm looking for my next role on a product team, building
-                        design systems and AI tooling. The resume has the
-                        details, and my inbox is open.
+        <section className={cx('full-bleed bg-primary-400 text-black', className)}>
+            <div className="shell grid gap-10 py-20 sm:py-28 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-16">
+                <h2 className="display-lg">Hiring a senior frontend engineer?</h2>
+                <div>
+                    <p className="text-pretty text-xl leading-snug">
+                        I'm looking for my next role on a product team, building design systems and
+                        AI tooling. The resume has the details, and my inbox is open.
                     </p>
-                </div>
-                <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-                    <Button to="/resume" color="primary">
-                        View resume
-                    </Button>
-                    <Button to="/contact" variant="outline">
-                        Get in touch
-                    </Button>
+                    <div className="mt-7 flex flex-wrap gap-4">
+                        <Button to="/resume" color="ink" size="lg">
+                            View resume
+                        </Button>
+                        <Button to="/contact" color="ink" variant="outline" size="lg">
+                            Get in touch
+                        </Button>
+                    </div>
                 </div>
             </div>
-        </Card>
+        </section>
     );
 }

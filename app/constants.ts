@@ -1,9 +1,3 @@
-export enum BorderStyles {
-    DEFAULT = 'border border-zinc-200 dark:border-zinc-800',
-    BOTTOM = 'border-b border-b-zinc-200 dark:border-b-zinc-800',
-    TOP = 'border-t border-t-zinc-200 dark:border-t-zinc-800'
-}
-
 export enum ContentStyles {
     CURRENT_JOB_TITLE = `Senior Frontend Engineer`
 }

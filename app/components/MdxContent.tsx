@@ -43,12 +43,9 @@ const mdxComponents: Record<string, ComponentType<any>> = {
     },
 
     code: function MdxInlineCode({ children, className }: { children: ReactNode; className?: string }) {
-        // Fenced code blocks get className="language-xxx" from MDX
-        // Those are handled by the <pre> override above, so just render as-is
         if (className?.startsWith('language-')) {
             return <code className={className}>{children}</code>;
         }
-        // Inline code
         return (
             <code className="bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded text-zinc-900 dark:text-zinc-50 font-mono text-sm">
                 {children}
@@ -63,7 +60,7 @@ interface MdxContentProps {
 
 export function MdxContent({ Component }: MdxContentProps) {
     return (
-        <div className="prose prose-lg max-w-none dark:prose-invert prose-code:before:content-[''] prose-code:after:content-[''] prose-headings:my-4 prose-headings:font-display prose-headings:font-bold prose-pre:p-0 prose-pre:bg-none prose-blockquote:border-l-4 prose-blockquote:border-primary-500 prose-blockquote:not-italic prose-hr:border-zinc-200 dark:prose-hr:border-zinc-800">
+        <div className="prose prose-lg max-w-[46rem] dark:prose-invert prose-code:before:content-[''] prose-code:after:content-[''] prose-headings:my-4 prose-headings:font-display prose-headings:font-bold prose-pre:p-0 prose-pre:bg-none prose-blockquote:border-0 prose-blockquote:pl-0 prose-blockquote:text-2xl prose-blockquote:not-italic prose-hr:border-zinc-200 dark:prose-hr:border-zinc-800">
             <Component components={mdxComponents} />
         </div>
     );

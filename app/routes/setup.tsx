@@ -1,5 +1,5 @@
-import { Heading } from '~/components/Heading';
 import { Linky } from '~/components/Linky';
+import { PageHeader } from '~/components/PageHeader';
 import { getUniqueId } from '~/utils/common';
 import { generateRouteMeta } from '~/utils/seo';
 
@@ -47,11 +47,8 @@ export default function SetupRoute() {
 
     return (
         <>
-            <Heading as="h1" className="mb-4">
-                Setup
-            </Heading>
-            <p className="mb-4">{`I've been an Apple fan for a while. I'm deep in the ecosystem 🔓`}</p>
-            <ul className="space-y-4 list-disc list-inside">
+            <PageHeader title="Setup" lead="I've been an Apple fan for a while. I'm deep in the ecosystem 🔓" />
+            <ul className="space-y-4 pb-24 text-xl sm:pb-32">
                 {setup.map((item) => (
                     <li key={item.id}>
                         {item.url ? (

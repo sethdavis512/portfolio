@@ -1,16 +1,49 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+    font-family: 'Funnel Display';
+    font-weight: 300 800;
+    font-display: swap;
+    src: url('./fonts/funnel-display-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Funnel Display';
+    font-weight: 300 800;
+    font-display: swap;
+    src: url('./fonts/funnel-display-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Funnel Sans';
+    font-weight: 300 800;
+    font-display: swap;
+    src: url('./fonts/funnel-sans-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Funnel Sans';
+    font-weight: 300 800;
+    font-display: swap;
+    src: url('./fonts/funnel-sans-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @theme {
-    /* Editorial brutalist type stack */
-    --font-sans:
-        'Archivo', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-display: 'Fraunces', 'Iowan Old Style', 'Georgia', ui-serif, serif;
+    
+    --font-sans: 'Funnel Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Funnel Display', ui-sans-serif, system-ui, sans-serif;
+    --radius-md: 0.25rem;
+    --radius-lg: 0.25rem;
+    --radius-xl: 0.375rem;
+    --radius-2xl: 0.375rem;
     --font-mono:
         'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'Menlo', monospace;
 
-    /* Amber: the lead accent, at full voice */
+    
     --color-primary-100: oklch(0.96 0.028 72);
     --color-primary-200: oklch(0.92 0.058 72);
     --color-primary-300: oklch(0.86 0.108 72);
@@ -21,7 +54,7 @@
     --color-primary-800: oklch(0.43 0.086 73);
     --color-primary-900: oklch(0.36 0.07 74);
 
-    /* Sage: green support */
+    
     --color-secondary-100: oklch(0.95 0.03 150);
     --color-secondary-200: oklch(0.89 0.06 150);
     --color-secondary-300: oklch(0.81 0.09 150);
@@ -32,7 +65,7 @@
     --color-secondary-800: oklch(0.39 0.075 150);
     --color-secondary-900: oklch(0.33 0.06 150);
 
-    /* Clay: warm emphasis (errors, alerts) */
+    
     --color-tertiary-100: oklch(0.95 0.022 35);
     --color-tertiary-200: oklch(0.89 0.055 35);
     --color-tertiary-300: oklch(0.8 0.11 35);
@@ -43,32 +76,26 @@
     --color-tertiary-800: oklch(0.4 0.105 35);
     --color-tertiary-900: oklch(0.34 0.08 35);
 
-    /* Warm ink-and-bone neutrals (overrides Tailwind zinc) */
-    --color-zinc-50: oklch(0.975 0.005 85);
-    --color-zinc-100: oklch(0.955 0.007 85);
-    --color-zinc-200: oklch(0.91 0.008 85);
-    --color-zinc-300: oklch(0.86 0.008 85);
-    --color-zinc-400: oklch(0.7 0.01 85);
-    --color-zinc-500: oklch(0.55 0.01 85);
-    --color-zinc-600: oklch(0.44 0.01 85);
-    --color-zinc-700: oklch(0.37 0.01 85);
-    --color-zinc-800: oklch(0.27 0.008 85);
-    --color-zinc-900: oklch(0.215 0.007 85);
-    --color-zinc-950: oklch(0.155 0.006 85);
+    
+    --color-zinc-50: oklch(0.97 0.012 75);
+    --color-zinc-100: oklch(0.945 0.014 75);
+    --color-zinc-200: oklch(0.89 0.016 72);
+    --color-zinc-300: oklch(0.83 0.018 70);
+    --color-zinc-400: oklch(0.74 0.02 68);
+    --color-zinc-500: oklch(0.64 0.022 66);
+    --color-zinc-600: oklch(0.5 0.024 62);
+    --color-zinc-700: oklch(0.39 0.026 58);
+    --color-zinc-800: oklch(0.31 0.026 55);
+    --color-zinc-900: oklch(0.255 0.024 52);
+    --color-zinc-950: oklch(0.2 0.021 50);
 
-    --color-white: oklch(0.965 0.008 90);
-    --color-black: oklch(0.13 0.005 85);
+    --color-white: oklch(0.965 0.012 75);
+    --color-black: oklch(0.17 0.02 50);
 
     --prose-invert-body: oklch(0.93 0.008 88);
 
-    /* Film grain: white specks, tiled. Invert it on light backgrounds. */
-    --background-image-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.4 0 0 0 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    /* One warm light, high and to the right, behind the home hero */
-    --background-image-hero-light: radial-gradient(
-        ellipse 46% 58% at 80% 42%,
-        color-mix(in oklch, var(--color-primary-500) 26%, transparent),
-        transparent
-    );
+    
+    
 
     --animate-fade-slide: fade-slide 0.75s ease-out 0.3s forwards;
     --animate-pulse-subtle: pulse-subtle 3s ease-in-out infinite;
@@ -114,28 +141,56 @@
 
 html,
 body {
-    @apply bg-white text-black dark:bg-zinc-950 dark:text-zinc-100;
-
-    @media (prefers-color-scheme: dark) {
-        color-scheme: dark;
-    }
+    @apply bg-zinc-950 text-zinc-100;
+    color-scheme: dark;
 }
-
-/* Selection — warm amber wash */
 ::selection {
     background: var(--color-primary-300);
     color: var(--color-black);
 }
-
-/* Display serif renders best with optical sizing + tight tracking */
-.font-display {
-    font-optical-sizing: auto;
-    letter-spacing: -0.02em;
+@utility shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 96rem;
+    padding-inline: 1.25rem;
+    @variant sm {
+        padding-inline: 2rem;
+    }
 }
 
-/* Shiki dual themes emit the light color inline and the dark one as a custom
-   property. Without this, dark mode renders github-light colors on a near-black
-   background. */
+@utility full-bleed {
+    margin-inline: calc(50% - 50vw);
+}
+
+@utility display-xl {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 0.94;
+    font-size: clamp(3.25rem, 8.5vw, 8.5rem);
+}
+
+@utility display-lg {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    line-height: 1;
+    font-size: clamp(2.5rem, 5.6vw, 5.5rem);
+}
+
+@utility display-md {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    font-size: clamp(1.625rem, 2.6vw, 2.375rem);
+}
+
+h1,
+h2,
+h3 {
+    text-wrap: balance;
+}
 .dark .shiki,
 .dark .shiki span {
     color: var(--shiki-dark) !important;
@@ -143,16 +198,6 @@ body {
     font-weight: var(--shiki-dark-font-weight) !important;
     text-decoration: var(--shiki-dark-text-decoration) !important;
 }
-
-
-/* ============================================================
-   SLIDESHOW VIEW TRANSITIONS
-
-   Slides set two data attributes on <html> before navigating:
-     data-nav="forward|back"
-     data-transition="depth|fade|lift|zoom|flip|none"
-   The rules below pick animations based on both.
-   ============================================================ */
 
 @media (prefers-reduced-motion: no-preference) {
     .slide-container {
@@ -175,7 +220,7 @@ body {
         animation-duration: 0.65s;
     }
 
-    /* DEPTH (default) */
+    
     ::view-transition-old(slide) {
         animation-name: depth-recede-left;
     }
@@ -189,7 +234,7 @@ body {
         animation-name: depth-emerge-left;
     }
 
-    /* FADE */
+    
     html[data-transition='fade']::view-transition-old(slide) {
         animation-name: fade-out;
         animation-duration: 0.3s;
@@ -199,7 +244,7 @@ body {
         animation-duration: 0.5s;
     }
 
-    /* LIFT */
+    
     html[data-transition='lift']::view-transition-old(slide) {
         animation-name: lift-up-out;
     }
@@ -213,7 +258,7 @@ body {
         animation-name: lift-down-in;
     }
 
-    /* ZOOM */
+    
     html[data-transition='zoom']::view-transition-old(slide) {
         animation-name: zoom-in-out;
     }
@@ -227,7 +272,7 @@ body {
         animation-name: zoom-back-in;
     }
 
-    /* FLIP */
+    
     html[data-transition='flip']::view-transition-old(slide),
     html[data-transition='flip']::view-transition-new(slide) {
         animation-duration: 0.5s;
@@ -246,7 +291,7 @@ body {
         animation-name: flip-in-back;
     }
 
-    /* NONE */
+    
     html[data-transition='none']::view-transition-old(slide),
     html[data-transition='none']::view-transition-new(slide) {
         animation: none;

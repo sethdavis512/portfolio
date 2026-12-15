@@ -272,19 +272,20 @@ Mixed audience: hiring managers evaluating credibility, potential clients scopin
 **Bold, creative, energetic.** This is not a quiet resume site. It should feel like the work of someone who ships ambitious things and enjoys the craft. Design choices should make a statement without tipping into gimmick territory.
 
 ### Aesthetic Direction
-- **Dark-first**: Dark mode is the default and primary experience (hard-coded `dark` class)
-- **Color system**: Primary (teal/cyan), Secondary (blue/purple), Tertiary (magenta) in OKLCH with 100-900 scales. Zinc for neutrals
-- **Typography**: Inter for body, JetBrains Mono for code. Hero text goes big and bold (`font-black`, up to `text-9xl`)
-- **Motion**: Subtle and purposeful. Fade-slide entrances, gentle pulse, smooth hover transitions (200-300ms). No gratuitous animation
-- **Anti-reference**: Must not look like a generic dev portfolio template. Without direction, new UI drifts toward a few stock defaults; avoid these unless the page already uses them: italic accent words in headlines, numbered "01/02/03" section labels, pill-shaped call-to-action buttons, stock illustrations. When a draft reaches for another default, add it here.
-- **Overrides**: Inter body text, the dark-first canvas, and the teal/cyan primary on zinc-950 are settled choices for this site. They take precedence over the frontend-design skill's font, theme, and palette defaults.
-- **Theme**: Light mode supported via `dark:` variants but dark is the primary design surface
+This site and techwithseth.com are siblings: a visitor should recognize the same designer on both, and still know which site they're on. When changing a shared trait here, check `../tech-with-seth/DESIGN.md`.
+
+- **Shared with techwithseth.com**: Funnel Display and Funnel Sans (self-hosted in `app/fonts/`), very large tight headlines, the `shell`, `display-xl`, `display-lg`, and `display-md` utilities, solid full-width bands, square-cornered images with no frames, and plain underlined links.
+- **Only here**: the warm night palette (umber `zinc` scale with amber `primary`), dark for every visitor with no toggle, the amber hiring band, Seth's name as the headline, and `WorkIndex`, the list of project names that swaps a large preview. The studio site is sage and pine, has light and dark modes, and opens on a showreel. Don't copy those here.
+- **Color**: amber is for the one action on a page, the active item, and the hiring band. Everything else is umber and bone. The `dark:` variant follows the `dark` class on `<html>`, which is always on.
+- **Type**: JetBrains Mono is for code only.
+- **Motion**: the work preview and videos. No entrance animations on page load.
+- **Anti-reference**: no small uppercase labels above headings, numbered "01/02/03" sections, outlined or nested cards, single-edge accent borders, film grain, gradients, pills, or arrows on buttons and links. When a draft reaches for another stock default, add it here.
 
 ### Design Principles
 1. **Show, don't decorate.** Every visual choice should reveal something about the work or the person. Ornament without purpose gets cut.
 2. **Confidence over cleverness.** Bold typography, strong color, decisive layout. Avoid hedging with too many small elements competing for attention.
 3. **Respect the scan.** Mixed audience means varied attention spans. Key information should land in seconds; depth should reward those who stay.
-4. **Dark canvas, vivid accents.** The zinc-950 background is the stage. Primary/secondary/tertiary colors are the performers. Use them with intention, not everywhere.
+4. **Dark canvas, one accent.** The umber background is the stage and the work supplies the color. Amber marks what to do next.
 5. **WCAG AA minimum.** Contrast ratios, keyboard navigation, screen reader support, and focus indicators are non-negotiable. Test color combinations against AA thresholds.
 
 ## Project hub

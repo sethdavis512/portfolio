@@ -4,14 +4,14 @@ import type { VariantProps } from 'cva';
 import { Card } from './Card';
 
 export const tagVariants = cva({
-    base: 'inline-block px-2 py-1 font-medium text-xs',
+    base: 'inline-block px-2.5 py-1 text-sm',
     variants: {
         variant: {
             primary:
-                'bg-primary-500/15 border-transparent text-primary-800 dark:text-primary-300',
+                'bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100',
             secondary:
-                'bg-transparent border-zinc-300 text-zinc-700 dark:border-zinc-700 dark:text-zinc-300',
-            muted: 'bg-transparent border-zinc-300 dark:border-zinc-800 text-zinc-500 dark:text-zinc-500'
+                'bg-zinc-200 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-200',
+            muted: 'bg-transparent text-zinc-600 underline-offset-4 hover:underline dark:text-zinc-400'
         }
     },
     defaultVariants: {

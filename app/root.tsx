@@ -33,13 +33,10 @@ function PosthogInit() {
         if (window.location.hostname === 'localhost') return;
 
         posthog.init('phc_NIVP9tJ3sH5xgM3DFKV4ADJFOJb14DCG6KBMzGiHPeC', {
-            // Proxied through our own server under renamed paths (server/posthog-paths.ts) so ad blockers don't drop events
             api_host: POSTHOG_PROXY_PATH,
             ui_host: 'https://us.posthog.com',
             rewriteRequestPath: rewritePostHogPath,
-            // Pageviews on client-side navigation, plus scroll depth on $pageleave.
             defaults: '2026-01-30',
-            // Crawlers that run JS but aren't on posthog-js's built-in bot list (Sogou).
             custom_blocked_useragents: ['spider'],
             loaded: () => {
                 window.posthog = posthog;
@@ -59,7 +56,6 @@ function rewritePostHogPath(url: URL) {
     return url;
 }
 
-/** `?internal=1` marks this browser as Seth's so PostHog's internal-traffic filter drops it; `?internal=0` clears it. */
 function flagInternalTraffic() {
     const internal = new URLSearchParams(window.location.search).get('internal');
     if (internal === '1') posthog.register({ internal_user: true });
@@ -108,7 +104,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 />
                 <link
                     rel="stylesheet"
-                    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
+                    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
                 />
                 <Meta />
                 <Links />
@@ -161,9 +157,12 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     return (
         <>
             <title>{`${message} | Seth Davis' Portfolio`}</title>
-            <main className="pt-16 p-4 container mx-auto">
-                <Heading as="h1">{message}</Heading>
-                <p>{details}</p>
+            <main className="shell py-24">
+                <Heading as="h1" size="1">{message}</Heading>
+                <p className="text-xl">{details}</p>
+                <a href="/" className="mt-6 inline-block text-xl underline decoration-primary-400 underline-offset-4">
+                    Go to the homepage
+                </a>
                 {stack && (
                     <pre className="w-full p-4 overflow-x-auto">
                         <code>{stack}</code>

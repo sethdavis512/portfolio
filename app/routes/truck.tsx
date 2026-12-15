@@ -1,10 +1,10 @@
-import { Divider } from '~/components/Divider';
 import { ResponsiveImage } from '~/components/ResponsiveImage';
 
 import { formatToUSD, getUniqueId } from '~/utils/common';
 import type { Route } from './+types/truck';
 import { Heading } from '~/components/Heading';
 import { Card } from '~/components/Card';
+import { PageHeader } from '~/components/PageHeader';
 import { generateRouteMeta } from '~/utils/seo';
 
 export function meta() {
@@ -58,32 +58,29 @@ export async function loader() {
 export default function TruckRoute({ loaderData }: Route.ComponentProps) {
     return (
         <>
-            <Heading as="h1" className="mb-4">
-                Truck stuff
-            </Heading>
-            <p className="mb-4">{`I like trucks, plain and simple. No drama, no brand wars, just good ol’ horsepower and hauling. Wanna roll in a Chevy? Go for it. Prefer a Dodge? Have at it. Me? I like Ford 😎 I drive a:`}</p>
-            <Heading as="h2" size="4" className="mb-4">
+            <PageHeader title="Truck stuff" lead={`I like trucks, plain and simple. No drama, no brand wars, just good ol’ horsepower and hauling. Wanna roll in a Chevy? Go for it. Prefer a Dodge? Have at it. Me? I like Ford 😎 I drive a:`} />
+            <Heading as="h2" size="3" className="mb-4">
                 2023 Ford F-150 XLT SuperCrew 2.7L V6 EcoBoost Sport (302A)
             </Heading>
-            <p className="mb-4">
+            <p className="mb-8 max-w-3xl text-lg text-zinc-300">
                 Trailer Tow Package • Interior Work Surface • Pro Power Onboard
                 (2.7kw) • Bed Utility Package • 360 Degree Camera Package
             </p>
             <ResponsiveImage
                 src="https://res.cloudinary.com/setholito/image/upload/c_scale,f_auto,q_90,w_1920/v1/portfolio/truck-1.jpg"
                 alt="Black 2023 Ford F-150"
-                className="border border-zinc-200 dark:border-zinc-800"
+                className="rounded-md"
             />
-            <Divider className="my-8" />
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+            <div className="h-16" />
+            <div className="grid grid-cols-1 gap-6 pb-24 md:grid-cols-12">
                 <div className="col-span-full">
                     <Heading as="h2">Upgrades</Heading>
                 </div>
                 {loaderData.upgrades.map((upgrade) => (
                     <div key={upgrade.id} className="col-span-1 md:col-span-4">
                         <a href={upgrade.url} target="_blank" rel="noreferrer">
-                            <Card className="flex flex-col overflow-hidden transition-shadow duration-150 hover:border-primary-500/60">
-                                <div className="-mx-4 -mt-4 mb-4">
+                            <Card className="flex flex-col overflow-hidden transition-colors hover:bg-zinc-800">
+                                <div className="-mx-5 -mt-5 mb-4">
                                     <ResponsiveImage
                                         src={upgrade.img}
                                         alt={upgrade.name}
@@ -100,6 +97,7 @@ export default function TruckRoute({ loaderData }: Route.ComponentProps) {
                                 </div>
                                 <Heading
                                     as="h3"
+                                    size="4"
                                     className="mb-2 hover:no-underline"
                                 >
                                     {formatToUSD(upgrade.price)}
@@ -111,7 +109,7 @@ export default function TruckRoute({ loaderData }: Route.ComponentProps) {
                         </a>
                     </div>
                 ))}
-                <Divider className="my-8 col-span-full" />
+                <div className="col-span-full h-8" />
                 <div className="col-span-full">
                     <Heading as="h2">Accessories</Heading>
                 </div>
@@ -125,8 +123,8 @@ export default function TruckRoute({ loaderData }: Route.ComponentProps) {
                             target="_blank"
                             rel="noreferrer"
                         >
-                            <Card className="flex flex-col overflow-hidden transition-shadow duration-150 hover:border-primary-500/60">
-                                <div className="-mx-4 -mt-4 mb-4">
+                            <Card className="flex flex-col overflow-hidden transition-colors hover:bg-zinc-800">
+                                <div className="-mx-5 -mt-5 mb-4">
                                     <ResponsiveImage
                                         src={accessory.img}
                                         alt={accessory.name}
@@ -144,6 +142,7 @@ export default function TruckRoute({ loaderData }: Route.ComponentProps) {
                                 {accessory.price && (
                                     <Heading
                                         as="h3"
+                                        size="4"
                                         className="mb-2 hover:no-underline"
                                     >
                                         {formatToUSD(accessory.price)}

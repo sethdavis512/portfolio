@@ -13,10 +13,10 @@ interface HeadingProps {
 const headingVariants = cva({
     variants: {
         size: {
-            '1': 'text-5xl md:text-6xl mb-6',
-            '2': 'text-3xl md:text-4xl mb-4',
-            '3': 'text-2xl mb-4',
-            '4': 'text-xl',
+            '1': 'display-xl mb-6',
+            '2': 'display-lg mb-5',
+            '3': 'display-md mb-4',
+            '4': 'text-2xl tracking-[-0.01em]',
             '5': 'text-lg',
             '6': 'text-md'
         }
@@ -39,7 +39,7 @@ export function Heading({
         <Component
             id={id}
             className={cx(
-                'font-display font-bold leading-[1.05] text-zinc-900 dark:text-zinc-50',
+                'font-display font-bold leading-[1.15] text-zinc-900 dark:text-zinc-50',
                 headingVariants({ className, size })
             )}
         >

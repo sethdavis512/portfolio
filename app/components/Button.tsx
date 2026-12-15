@@ -8,7 +8,7 @@ import { cva, cx } from '~/cva.config';
 export const buttonVariants = cva({
     base: [
         'inline-flex items-center justify-center cursor-pointer select-none',
-        'font-medium rounded-lg',
+        'font-semibold rounded-md',
         'border transition-colors duration-200',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
         'focus-visible:ring-primary-500 ring-offset-white dark:focus-visible:ring-primary-400 dark:ring-offset-zinc-950'
@@ -30,8 +30,8 @@ export const buttonVariants = cva({
         },
         size: {
             sm: 'px-3 py-1.5 text-sm gap-1.5',
-            md: 'px-4 py-2 text-sm gap-2',
-            lg: 'px-6 py-3 text-base gap-2.5'
+            md: 'px-5 py-2.5 text-base gap-2',
+            lg: 'px-7 py-3.5 text-lg gap-2.5'
         }
     },
     defaultVariants: {
@@ -40,26 +40,22 @@ export const buttonVariants = cva({
         size: 'md'
     },
     compoundVariants: [
-        // Primary solid: warm amber, ink text for contrast
         {
             color: 'primary',
             variant: 'solid',
             className: [
-                'bg-primary-400 hover:bg-primary-300 text-black border-transparent',
-                'shadow-sm'
+                'bg-primary-400 hover:bg-primary-300 text-black border-transparent'
             ]
         },
-        // Primary outline: quiet frame, amber on hover
         {
             color: 'primary',
             variant: 'outline',
             className: [
                 'bg-transparent text-zinc-800 dark:text-zinc-200',
-                'border-zinc-300 dark:border-zinc-700',
+                'border-zinc-400 dark:border-zinc-500',
                 'hover:border-primary-500/60 hover:text-primary-700 dark:hover:text-primary-300'
             ]
         },
-        // Primary soft: amber wash
         {
             color: 'primary',
             variant: 'soft',
@@ -68,26 +64,22 @@ export const buttonVariants = cva({
                 'hover:bg-primary-500/25'
             ]
         },
-        // Secondary solid: sage
         {
             color: 'secondary',
             variant: 'solid',
             className: [
-                'bg-secondary-500 hover:bg-secondary-400 text-black border-transparent',
-                'shadow-sm'
+                'bg-secondary-500 hover:bg-secondary-400 text-black border-transparent'
             ]
         },
-        // Secondary outline
         {
             color: 'secondary',
             variant: 'outline',
             className: [
                 'bg-transparent text-secondary-700 dark:text-secondary-300',
-                'border-zinc-300 dark:border-zinc-700',
+                'border-zinc-400 dark:border-zinc-500',
                 'hover:border-secondary-500/60'
             ]
         },
-        // Secondary soft
         {
             color: 'secondary',
             variant: 'soft',
@@ -96,13 +88,11 @@ export const buttonVariants = cva({
                 'hover:bg-secondary-500/25'
             ]
         },
-        // Ink: for sitting on a solid color block, in either mode
         {
             color: 'ink',
             variant: 'solid',
             className: [
-                'bg-zinc-950 hover:bg-zinc-800 text-zinc-50 border-transparent',
-                'shadow-sm'
+                'bg-zinc-950 hover:bg-zinc-800 text-zinc-50 border-transparent'
             ]
         },
         {
@@ -113,7 +103,6 @@ export const buttonVariants = cva({
                 'hover:bg-black/10 hover:border-black/60'
             ]
         },
-        // A dark outline with a gap, so focus shows on any block color
         {
             color: 'ink',
             className: [

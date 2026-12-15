@@ -27,8 +27,6 @@ export function CodeBlock({
             console.error('Failed to copy text: ', err);
         }
     };
-
-    // Map common language aliases to Shiki language names
     const normalizeLanguage = (lang: string): string => {
         const langMap: Record<string, string> = {
             js: 'javascript',
@@ -52,12 +50,9 @@ export function CodeBlock({
     useEffect(() => {
         async function highlightCode() {
             try {
-                // Dynamic import to avoid SSR issues
                 const { codeToHtml } = await import('shiki');
 
                 const normalizedLang = normalizeLanguage(language);
-
-                // Use professional themes with clean styling
                 const html = await codeToHtml(code, {
                     lang: normalizedLang,
                     themes: {
@@ -81,7 +76,6 @@ export function CodeBlock({
                 setHighlightedHtml(html);
             } catch (error) {
                 console.warn(`Failed to highlight ${language}:`, error);
-                // Keep loading state false to show fallback
             } finally {
                 setIsLoading(false);
             }
@@ -89,29 +83,22 @@ export function CodeBlock({
 
         highlightCode();
     }, [code, language]);
-
-    // Show fallback while loading or if highlighting failed
     if (isLoading || !highlightedHtml) {
         return (
             <div
                 className={cx(
                     'not-prose group relative overflow-hidden',
-                    'rounded-xl border border-zinc-200/80 dark:border-zinc-700/50',
-                    'bg-gradient-to-br from-zinc-50 via-white to-zinc-50/50',
-                    'dark:from-zinc-900/90 dark:via-zinc-900 dark:to-zinc-800/90',
-                    'shadow-2xl shadow-zinc-900/5 dark:shadow-zinc-900/20',
-                    'ring-1 ring-zinc-900/5 dark:ring-white/10',
-                    'backdrop-blur-sm',
+                    'rounded-md bg-zinc-50 dark:bg-zinc-900',
                     className
                 )}
             >
-                <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 px-4 py-2">
-                    <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                <div className="flex items-center justify-between px-4 pt-3">
+                    <span className="text-sm text-zinc-500 dark:text-zinc-400">
                         {language}
                     </span>
                     <button
                         onClick={copyToClipboard}
-                        className="text-xs font-medium cursor-pointer px-3 py-1 rounded-md border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:text-primary-700 dark:hover:text-primary-300 hover:border-primary-500/60 transition-colors duration-150"
+                        className="text-sm font-medium cursor-pointer px-3 py-1 rounded-md border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:text-primary-700 dark:hover:text-primary-300 hover:border-primary-500/60 transition-colors duration-150"
                         title="Copy to clipboard"
                     >
                         {copied ? 'Copied' : 'Copy'}
@@ -130,18 +117,17 @@ export function CodeBlock({
         <div
             className={cx(
                 'not-prose group relative overflow-hidden',
-                'border border-zinc-200 dark:border-zinc-800',
-                'bg-zinc-50 dark:bg-zinc-900',
+                'rounded-md bg-zinc-50 dark:bg-zinc-900',
                 className
             )}
         >
-            <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 px-4 py-2">
-                <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+            <div className="flex items-center justify-between px-4 pt-3">
+                <span className="text-sm text-zinc-500 dark:text-zinc-400">
                     {language}
                 </span>
                 <button
                     onClick={copyToClipboard}
-                    className="text-xs font-medium cursor-pointer px-3 py-1 rounded-md border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:text-primary-700 dark:hover:text-primary-300 hover:border-primary-500/60 transition-colors duration-150"
+                    className="text-sm font-medium cursor-pointer px-3 py-1 rounded-md border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:text-primary-700 dark:hover:text-primary-300 hover:border-primary-500/60 transition-colors duration-150"
                     title="Copy to clipboard"
                 >
                     {copied ? 'Copied' : 'Copy'}

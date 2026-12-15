@@ -8,7 +8,6 @@ interface HeroImageProps {
     clickable?: boolean;
     onClick?: () => void;
     imageCount?: number;
-    /** Enable responsive image variants (expects optimized/image-640w.webp, -1024w.webp, -1920w.webp) */
     responsive?: boolean;
 }
 
@@ -22,28 +21,20 @@ export function HeroImage({
     responsive = false
 }: HeroImageProps) {
     const showGalleryBadge = clickable && imageCount && imageCount > 1;
-
-    // Generate responsive image sources if enabled
     const getResponsiveSrc = () => {
         if (!responsive) return { src };
-
-        // If src is already a full URL (e.g. Cloudinary), use it directly
         if (src.startsWith('http://') || src.startsWith('https://')) {
             return { src };
         }
 
-        const baseName = src.replace(/\.[^.]+$/, ''); // Remove extension
-
-        // Use only optimized images for best performance
-        // Browser will select the best option based on screen size and pixel density
-        // Note: Most images only have 640w and 1024w versions, not 1920w
+        const baseName = src.replace(/\.[^.]+$/, '');
         const srcSetParts = [
             `/optimized${baseName}-640w.webp 640w`,
             `/optimized${baseName}-1024w.webp 1024w`
         ];
 
         return {
-            src: `/optimized${baseName}-1024w.webp`, // Use 1024w as fallback since 1920w doesn't exist
+            src: `/optimized${baseName}-1024w.webp`,
             srcSet: srcSetParts.join(', ')
         };
     };
@@ -53,7 +44,7 @@ export function HeroImage({
     return (
         <figure
             className={cx(
-                'opacity-0 animate-fade-slide relative border border-zinc-200 dark:border-zinc-800 mb-8 overflow-hidden group',
+                'group relative overflow-hidden rounded-md',
                 aspectRatio,
                 clickable &&
                     'cursor-pointer hover:opacity-90 transition-opacity'
@@ -82,7 +73,7 @@ export function HeroImage({
             />
 
             {showGalleryBadge && (
-                <div className="absolute bottom-4 right-4 flex items-center gap-2 px-3 py-2 rounded-lg bg-black/75 backdrop-blur-sm text-white text-xs font-medium">
+                <div className="absolute bottom-4 right-4 flex items-center gap-2 px-3 py-2 rounded-md bg-black/85 text-white text-xs font-medium">
                     <Images className="w-4 h-4" />
                     <span>{imageCount} images</span>
                 </div>
@@ -90,7 +81,7 @@ export function HeroImage({
 
             {clickable && (
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/20 pointer-events-none">
-                    <div className="px-4 py-2.5 rounded-lg bg-black/75 backdrop-blur-sm text-white text-xs font-medium">
+                    <div className="px-4 py-2.5 rounded-md bg-black/85 text-white text-xs font-medium">
                         View gallery
                     </div>
                 </div>

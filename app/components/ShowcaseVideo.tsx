@@ -6,7 +6,6 @@ import { track } from '~/utils/analytics';
 
 const CLOUDINARY_VIDEO = 'https://res.cloudinary.com/setholito/video/upload';
 
-/** Video and poster URLs for a showcase video's Cloudinary public ID. */
 export function showcaseVideoUrls(publicId: string, width: number) {
     return {
         src: `${CLOUDINARY_VIDEO}/f_auto,q_auto,c_scale,w_${width}/v1/${publicId}.mp4`,
@@ -22,19 +21,15 @@ type HeroProps = {
     publicId: string;
     title: string;
     className?: string;
-    /** The video's shape, e.g. "1280 / 844", so the poster doesn't letterbox. */
     aspectRatio?: string;
     width?: number;
-    /** Where the video sits on the page, sent with its analytics events. */
     placement?: 'walkthrough' | 'example' | 'hero';
-    /** Show a draggable progress bar for seeking. */
     scrubber?: boolean;
-    /** Show a button that opens the video large in a dialog. */
     expandable?: boolean;
 };
 
 const overlayButtonClassName =
-    'inline-flex size-8 sm:size-10 items-center justify-center rounded-full bg-zinc-950/75 text-white backdrop-blur-sm transition-colors hover:bg-zinc-950/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 dark:bg-zinc-950/75 dark:hover:bg-zinc-950/90';
+    'inline-flex size-8 sm:size-10 items-center justify-center rounded-md bg-zinc-950/85 text-white transition-colors hover:bg-zinc-950/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 dark:bg-zinc-950/75 dark:hover:bg-zinc-950/90';
 
 function formatTime(seconds: number) {
     const whole = Math.floor(seconds);
@@ -43,10 +38,6 @@ function formatTime(seconds: number) {
 
 const PROGRESS_MILESTONES = [25, 50, 75, 100];
 
-/**
- * A video that plays muted on a loop while it's on screen, with a pause
- * button. With reduced motion it waits on its poster until played.
- */
 export function ShowcaseHeroVideo({
     publicId,
     title,
@@ -85,14 +76,11 @@ export function ShowcaseHeroVideo({
             trigger: userPlayed.current ? 'user' : 'autoplay'
         });
     }
-
-    // The video only plays while on screen, so progress means it was actually seen.
     function handleTimeUpdate(event: SyntheticEvent<HTMLVideoElement>) {
         const video = event.currentTarget;
         const looped = video.currentTime < lastTime.current - 1;
         lastTime.current = video.currentTime;
         setCurrentTime(video.currentTime);
-        // Metadata can load before hydration, so durationchange may never reach React.
         setDuration(video.duration || 0);
         const percent = looped ? 100 : percentWatched(video);
         for (const milestone of PROGRESS_MILESTONES) {
@@ -145,8 +133,6 @@ export function ShowcaseHeroVideo({
             video.pause();
         }
     }
-
-    // Skipping ahead isn't watching, so milestones the seek jumps past are marked sent without an event.
     function handleSeek(event: ChangeEvent<HTMLInputElement>) {
         const video = videoRef.current;
         if (!video) return;
@@ -159,8 +145,6 @@ export function ShowcaseHeroVideo({
             if (percent >= milestone) milestonesSent.current.add(milestone);
         }
     }
-
-    // The inline video pauses while the large one plays, then picks up where the viewer left off.
     function handleExpand() {
         const video = videoRef.current;
         if (!video) return;
@@ -173,7 +157,6 @@ export function ShowcaseHeroVideo({
 
     function handleCollapse(time: number) {
         setExpanded(false);
-        // The dialog has no Radix trigger to hand focus back to, so return it to the expand button.
         requestAnimationFrame(function () {
             expandButtonRef.current?.focus();
         });
@@ -191,7 +174,7 @@ export function ShowcaseHeroVideo({
     return (
         <div
             className={cx(
-                'relative overflow-hidden border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900',
+                'relative overflow-hidden rounded-md bg-zinc-100 dark:bg-zinc-900',
                 className
             )}
             style={{ aspectRatio }}
@@ -274,7 +257,6 @@ type ExpandedVideoProps = {
     onClose: (time: number) => void;
 };
 
-/** The video large in a dialog, with the browser's own controls for seeking, volume, and fullscreen. */
 function ExpandedVideo({ src, title, startTime, onClose }: ExpandedVideoProps) {
     const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -285,7 +267,7 @@ function ExpandedVideo({ src, title, startTime, onClose }: ExpandedVideoProps) {
     return (
         <Dialog.Root open onOpenChange={handleOpenChange}>
             <Dialog.Portal>
-                <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm" />
+                <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80" />
                 <Dialog.Content
                     aria-describedby={undefined}
                     className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-6xl -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900 shadow-2xl"
@@ -330,7 +312,6 @@ type CardProps = {
     ref?: Ref<HTMLVideoElement>;
 };
 
-/** A card's video: shows its poster and plays only while the card is hovered or focused (see playCardVideo). */
 export function ShowcaseCardVideo({ publicId, title, className, ref }: CardProps) {
     const { src, poster } = showcaseVideoUrls(publicId, 1280);
     const previewed = useRef(false);
@@ -357,7 +338,6 @@ export function ShowcaseCardVideo({ publicId, title, className, ref }: CardProps
     );
 }
 
-/** Starts a card video on hover or focus, unless the viewer prefers reduced motion. */
 export function playCardVideo(video: HTMLVideoElement | null) {
     if (!video || prefersReducedMotion()) return;
     video.muted = true;
