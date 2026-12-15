@@ -107,7 +107,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                         </div>
                     </div>
                     <ShowcaseHeroVideo
-                        publicId="portfolio/showcase/resume-video-home-2026-11"
+                        publicId="portfolio/showcase/resume-video-home-2026-12"
                         title="Seth Davis resume"
                         placement="hero"
                         scrubber
