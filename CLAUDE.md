@@ -275,8 +275,8 @@ Mixed audience: hiring managers evaluating credibility, potential clients scopin
 This site and techwithseth.com are siblings: a visitor should recognize the same designer on both, and still know which site they're on. When changing a shared trait here, check `../tech-with-seth/DESIGN.md`.
 
 - **Shared with techwithseth.com**: Funnel Display and Funnel Sans (self-hosted in `app/fonts/`), very large tight headlines, the `shell`, `display-xl`, `display-lg`, and `display-md` utilities, solid full-width bands, square-cornered images with no frames, and plain underlined links.
-- **Only here**: the warm night palette (umber `zinc` scale with amber `primary`), dark for every visitor with no toggle, the amber hiring band, Seth's name as the headline, and `WorkIndex`, the list of project names that swaps a large preview. The studio site is sage and pine, has light and dark modes, and opens on a showreel. Don't copy those here.
-- **Color**: amber is for the one action on a page, the active item, and the hiring band. Everything else is umber and bone. The `dark:` variant follows the `dark` class on `<html>`, which is always on.
+- **Only here**: the ink-blue night palette (cool `zinc` scale with amber `primary`), dark for every visitor with no toggle, type a size down from the studio site, and `WorkIndex`, the list of project names that swaps a large preview. The studio site is sage and pine, has light and dark modes, and opens on a showreel. Don't copy those here.
+- **Color**: amber is for the one action on a page and the active item, never a large area. Never pair it with brown: that combination reads as UPS. The `dark:` variant follows the `dark` class on `<html>`, which is always on.
 - **Type**: JetBrains Mono is for code only.
 - **Motion**: the work preview and videos. No entrance animations on page load.
 - **Anti-reference**: no small uppercase labels above headings, numbered "01/02/03" sections, outlined or nested cards, single-edge accent borders, film grain, gradients, pills, or arrows on buttons and links. When a draft reaches for another stock default, add it here.
@@ -285,7 +285,7 @@ This site and techwithseth.com are siblings: a visitor should recognize the same
 1. **Show, don't decorate.** Every visual choice should reveal something about the work or the person. Ornament without purpose gets cut.
 2. **Confidence over cleverness.** Bold typography, strong color, decisive layout. Avoid hedging with too many small elements competing for attention.
 3. **Respect the scan.** Mixed audience means varied attention spans. Key information should land in seconds; depth should reward those who stay.
-4. **Dark canvas, one accent.** The umber background is the stage and the work supplies the color. Amber marks what to do next.
+4. **Dark canvas, one accent.** The ink-blue background is the stage and the work supplies the color. Amber marks what to do next.
 5. **WCAG AA minimum.** Contrast ratios, keyboard navigation, screen reader support, and focus indicators are non-negotiable. Test color combinations against AA thresholds.
 
 ## Project hub

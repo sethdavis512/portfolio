@@ -161,7 +161,7 @@ function Chapter({ title, children }: ChapterProps) {
 function PullQuote({ children }: { children: ReactNode }) {
     return (
         <figure className="pb-16 pt-4 sm:pb-20">
-            <blockquote className="max-w-[24ch] font-display text-[clamp(2rem,4.2vw,4.25rem)] font-bold leading-[1.06] tracking-[-0.02em] text-primary-400">
+            <blockquote className="max-w-[24ch] font-display text-[clamp(1.75rem,3.2vw,3rem)] font-medium leading-[1.12] tracking-[-0.015em] text-zinc-50">
                 &ldquo;{children}&rdquo;
             </blockquote>
         </figure>

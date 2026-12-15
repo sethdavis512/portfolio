@@ -84,13 +84,11 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
     return (
         <>
-            <section className="pb-24 pt-6 sm:pb-32 sm:pt-8">
-                <h1 className="font-display text-[clamp(4.25rem,17.5vw,17.5rem)] font-bold leading-[0.82] tracking-[-0.035em] text-zinc-50">
-                    Seth <span className="text-primary-400">Davis</span>
-                </h1>
-                <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[5fr_7fr] lg:items-end xl:gap-x-20">
+            <section className="pb-24 pt-8 sm:pb-32 sm:pt-14">
+                <div className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:items-center xl:gap-x-20">
                     <div>
-                        <p className="text-pretty text-2xl leading-snug text-zinc-50 sm:text-[1.75rem]">
+                        <h1 className="display-xl mb-6 text-zinc-50">Seth Davis</h1>
+                        <p className="text-pretty text-2xl leading-snug text-zinc-100">
                             I help product teams ship better interfaces faster, through design
                             systems and AI tooling.
                         </p>

@@ -41,7 +41,7 @@ export default function ContactRoute() {
             <a
                 href={`mailto:${CONTACT_EMAIL}`}
                 data-ph-capture-attribute-link_kind="email"
-                className="break-words font-display text-[clamp(1.6rem,5.2vw,5rem)] font-bold leading-tight tracking-[-0.02em] text-primary-400 underline decoration-2 underline-offset-[0.14em] transition-colors hover:text-primary-300 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-primary-400"
+                className="break-words font-display text-[clamp(1.5rem,3.8vw,3.5rem)] font-semibold leading-tight tracking-[-0.02em] text-primary-400 underline decoration-2 underline-offset-[0.14em] transition-colors hover:text-primary-300 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-primary-400"
             >
                 {CONTACT_EMAIL}
             </a>

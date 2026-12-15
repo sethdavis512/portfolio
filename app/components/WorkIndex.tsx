@@ -47,7 +47,7 @@ export function WorkIndex({ items, headingLevel: Title = 'h3' }: WorkIndexProps)
                             />
                             <Title
                                 className={cx(
-                                    'font-display text-[2rem] font-bold leading-[1.1] tracking-[-0.02em] text-zinc-50 transition-colors duration-150 lg:text-[clamp(2rem,3.5vw,3.5rem)]',
+                                    'font-display text-[2rem] font-semibold leading-[1.1] tracking-[-0.02em] text-zinc-50 transition-colors duration-150 lg:text-[clamp(2rem,3.5vw,3.5rem)]',
                                     index === active ? 'lg:text-primary-400' : 'lg:text-zinc-400'
                                 )}
                             >

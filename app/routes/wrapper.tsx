@@ -98,7 +98,7 @@ export default function WrapperRoute() {
                         <SiteLink
                             key={item.to}
                             {...item}
-                            className="py-2 font-display text-[2.5rem] font-bold leading-tight tracking-[-0.02em]"
+                            className="py-2 font-display text-[2.5rem] font-semibold leading-tight tracking-[-0.02em]"
                         />
                     ))}
                 </nav>

@@ -77,22 +77,22 @@
     --color-tertiary-900: oklch(0.34 0.08 35);
 
     
-    --color-zinc-50: oklch(0.97 0.012 75);
-    --color-zinc-100: oklch(0.945 0.014 75);
-    --color-zinc-200: oklch(0.89 0.016 72);
-    --color-zinc-300: oklch(0.83 0.018 70);
-    --color-zinc-400: oklch(0.74 0.02 68);
-    --color-zinc-500: oklch(0.64 0.022 66);
-    --color-zinc-600: oklch(0.5 0.024 62);
-    --color-zinc-700: oklch(0.39 0.026 58);
-    --color-zinc-800: oklch(0.31 0.026 55);
-    --color-zinc-900: oklch(0.255 0.024 52);
-    --color-zinc-950: oklch(0.2 0.021 50);
+    --color-zinc-50: oklch(0.965 0.005 250);
+    --color-zinc-100: oklch(0.935 0.007 250);
+    --color-zinc-200: oklch(0.87 0.01 252);
+    --color-zinc-300: oklch(0.8 0.014 254);
+    --color-zinc-400: oklch(0.71 0.018 256);
+    --color-zinc-500: oklch(0.6 0.022 258);
+    --color-zinc-600: oklch(0.48 0.025 260);
+    --color-zinc-700: oklch(0.38 0.027 261);
+    --color-zinc-800: oklch(0.315 0.027 262);
+    --color-zinc-900: oklch(0.265 0.026 262);
+    --color-zinc-950: oklch(0.22 0.024 262);
 
-    --color-white: oklch(0.965 0.012 75);
-    --color-black: oklch(0.17 0.02 50);
+    --color-white: oklch(0.965 0.005 250);
+    --color-black: oklch(0.18 0.022 262);
 
-    --prose-invert-body: oklch(0.93 0.008 88);
+    --prose-invert-body: oklch(0.87 0.01 252);
 
     
     
@@ -164,26 +164,26 @@ body {
 
 @utility display-xl {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.025em;
     line-height: 0.94;
-    font-size: clamp(3.25rem, 8.5vw, 8.5rem);
+    font-size: clamp(2.75rem, 6vw, 5.75rem);
 }
 
 @utility display-lg {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.022em;
     line-height: 1;
-    font-size: clamp(2.5rem, 5.6vw, 5.5rem);
+    font-size: clamp(2rem, 3.8vw, 3.5rem);
 }
 
 @utility display-md {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.015em;
     line-height: 1.1;
-    font-size: clamp(1.625rem, 2.6vw, 2.375rem);
+    font-size: clamp(1.5rem, 2.1vw, 1.875rem);
 }
 
 h1,
