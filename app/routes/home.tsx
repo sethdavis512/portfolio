@@ -43,7 +43,7 @@ const FEATURED: WorkIndexItem[] = [
         title: 'Lone Star UI',
         description:
             'A React 19 component library on Base UI, Tailwind CSS 4, and CVA, published to npm as ESM with full type declarations.',
-        image: `${CLOUDINARY}/lone-star-ui-demo-parts.png`,
+        image: `${CLOUDINARY}/lone-star-ui-demo-parts-v2.png`,
         to: '/work/lone-star-ui'
     },
     {
