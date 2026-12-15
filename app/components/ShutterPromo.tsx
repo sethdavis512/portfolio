@@ -44,8 +44,8 @@ export function ShutterPromo({ className }: Props) {
                 </p>
             </div>
             <img
-                src="https://res.cloudinary.com/setholito/image/upload/f_auto,q_auto,c_scale,w_960/v1/portfolio/shutter-digital-goods-tour-poster.jpg"
-                alt="A frame from a Shutter showcase video: the Tech with Seth digital goods page with Shutter's cursor"
+                src="https://res.cloudinary.com/setholito/image/upload/f_auto,q_auto,c_scale,w_960/v1/portfolio/shutter-product-page-2026-12.jpg"
+                alt="A frame from a Shutter showcase video: Shutter's own product page on Tech with Seth, with the recorded cursor on the buy button"
                 width={960}
                 height={540}
                 loading="lazy"
