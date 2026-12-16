@@ -1,4 +1,5 @@
 import type { Config } from '@react-router/dev/config';
+import { labPath, labPieces } from './app/content/data/lab';
 import { contentPaths } from './app/content/prerender-paths';
 
 export default {
@@ -8,6 +9,7 @@ export default {
             '/',
             '/about',
             '/contact',
+            '/lab',
             '/resume',
             '/setup',
             '/slides',
@@ -19,6 +21,10 @@ export default {
             '/sitemap.xml'
         ];
 
-        return [...staticPaths, ...contentPaths()];
+        return [
+            ...staticPaths,
+            ...labPieces.map((piece) => labPath(piece.slug)),
+            ...contentPaths()
+        ];
     }
 } satisfies Config;

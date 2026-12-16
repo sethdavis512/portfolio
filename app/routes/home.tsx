@@ -47,6 +47,14 @@ const FEATURED: WorkIndexItem[] = [
         to: '/work/lone-star-ui'
     },
     {
+        key: 'ui-lab',
+        title: 'UI Lab',
+        description:
+            'Working interface ideas you can try in the page, from agent controls to a throwable visitor pass, with what each one is good for and where it comes from.',
+        image: `${CLOUDINARY}/ui-lab-overview.png`,
+        to: '/lab'
+    },
+    {
         key: 'skill-library',
         title: 'Claude Code Skill Library',
         description:

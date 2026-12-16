@@ -5,7 +5,7 @@ import { Logo } from '~/components/logos/SethDavisLogo';
 import { cx } from '~/cva.config';
 
 const NAV_ITEMS = [
-    { to: '/work', label: 'Work', related: [] },
+    { to: '/work', label: 'Work', related: ['/lab'] },
     { to: '/resume', label: 'Resume', related: [] },
     { to: '/writing', label: 'Slides & Writing', related: ['/til', '/slides'] },
     { to: '/about', label: 'About', related: [] },

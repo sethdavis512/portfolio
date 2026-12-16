@@ -1,5 +1,6 @@
 import type { Route } from './+types/sitemap.xml';
 import { decks, tils, works } from '~/content';
+import { labPath, labPieces } from '~/content/data/lab';
 
 interface SitemapRoute {
     url: string;
@@ -12,6 +13,7 @@ export function loader({ request }: Route.LoaderArgs) {
         { url: '/', changefreq: 'weekly', priority: 1.0 },
         { url: '/about', changefreq: 'monthly', priority: 0.8 },
         { url: '/work', changefreq: 'weekly', priority: 0.9 },
+        { url: '/lab', changefreq: 'monthly', priority: 0.8 },
         { url: '/resume', changefreq: 'monthly', priority: 0.8 },
         { url: '/writing', changefreq: 'weekly', priority: 0.8 },
         { url: '/til', changefreq: 'weekly', priority: 0.8 },
@@ -30,11 +32,11 @@ export function loader({ request }: Route.LoaderArgs) {
     const allRoutes = [
         ...staticRoutes,
         ...works.paths().map(contentRoute('monthly', 0.9)),
+        ...labPieces.map((piece) => labPath(piece.slug)).map(contentRoute('monthly', 0.5)),
         ...tils.paths().map(contentRoute('monthly', 0.7)),
         ...decks.paths().map(contentRoute('monthly', 0.5))
     ];
 
-    // Generate XML sitemap
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allRoutes

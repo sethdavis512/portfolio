@@ -17,6 +17,7 @@ export default [
         route('setup', 'routes/setup.tsx'),
         route('thank-you', 'routes/thank-you.tsx'),
         route('truck', 'routes/truck.tsx'),
+        route('lab/:piece?', 'routes/lab.tsx'),
         route('work', 'routes/work.tsx'),
         route('work/:slug', 'routes/work-detail.tsx'),
         route('slides', 'routes/slides-index.tsx'),
