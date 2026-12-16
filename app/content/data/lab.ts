@@ -13,7 +13,7 @@ export type LabGroup = { title: string; pieces: LabPiece[] };
 export const LAB_URL: string =
     import.meta.env?.VITE_LAB_URL ?? 'https://techwithseth.com/prototypes/ui-lab/';
 
-export const LAB_PIECE_COUNT = 64;
+export const LAB_PIECE_COUNT = 63;
 
 export const labGroups: LabGroup[] = [
     {
