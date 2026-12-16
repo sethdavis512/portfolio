@@ -122,12 +122,8 @@ export default function ResumeRoute({ loaderData }: Route.ComponentProps) {
                 <JobItem title="Community & Ongoing Learning">
                     <JobItemList>
                         <li>
-                            Active contributor to{' '}
-                            <Linky href="https://www.meetup.com/remix-austin/">
-                                Remix Austin Meetup
-                            </Linky>
-                            , engaging in discussions on modern React
-                            architecture and routing patterns
+                            Former organizer of the Remix Austin meetup, a local
+                            group for React and Remix developers
                         </li>
                         <li>
                             Creator of{' '}

@@ -67,10 +67,10 @@ export const aboutFacts: AboutFact[] = [
     {
         "id": "about-fact-7",
         "emoji": "📅",
-        "title": "Meetup Contributor",
+        "title": "Former Meetup Organizer",
         "content": "Remix Austin",
-        "linkUrl": "https://www.meetup.com/remix-austin/",
-        "linkExternal": "true",
+        "linkUrl": null,
+        "linkExternal": null,
         "sortOrder": 8
     },
     {
