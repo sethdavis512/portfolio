@@ -22,6 +22,7 @@ import { ReactRouterLogo } from './logos/ReactRouterLogo';
 import { RemotionLogo } from './logos/RemotionLogo';
 import { StorybookLogo } from './logos/StorybookLogo';
 import { TailwindLogo } from './logos/TailwindLogo';
+import { TauriLogo } from './logos/TauriLogo';
 import { Tooltip } from './Tooltip';
 import { TriggerDevLogo } from './logos/TriggerDevLogo';
 import { TurborepoLogo } from './logos/TurborepoLogo';
@@ -57,6 +58,7 @@ export type LogoName =
     | 'remotion'
     | 'storybook'
     | 'tailwind'
+    | 'tauri'
     | 'trigger'
     | 'turborepo'
     | 'typescript'
@@ -193,6 +195,11 @@ export function TechStackLogos({ logos }: TechStackLogosProps) {
             component: (props) => <TailwindLogo {...logoProps} {...props} />,
             title: 'Tailwind CSS',
             url: 'https://tailwindcss.com/'
+        },
+        tauri: {
+            component: (props) => <TauriLogo {...logoProps} {...props} />,
+            title: 'Tauri',
+            url: 'https://tauri.app/'
         },
         trigger: {
             component: (props) => <TriggerDevLogo {...logoProps} {...props} />,
