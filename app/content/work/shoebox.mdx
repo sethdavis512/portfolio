@@ -1,0 +1,74 @@
+---
+title: "Shoebox"
+status: "PUBLISHED"
+description: "A Mac app that turns a folder of family photos into a wall calendar you can print and bind. It sorts photos into the months they were taken and lays out the whole year, then leaves the rest to you."
+cta: "See more"
+sortOrder: 1.5
+heroImage: "https://res.cloudinary.com/setholito/image/upload/c_scale,f_auto,q_90,w_1920/v1/portfolio/shoebox-october.png"
+thumbnailImage: "https://res.cloudinary.com/setholito/image/upload/c_scale,f_auto,q_90,w_1280/v1/portfolio/shoebox-october.png"
+showcaseVideo: "portfolio/showcase/shoebox-portfolio-2026-12"
+showcaseCaption: "Filling a year of photos, then changing a month. The family is made up"
+role: "Solo: design and engineering"
+about: ""
+learned: ""
+impact: ""
+techStack: ["typescript", "react", "tailwind", "baseui", "bun"]
+sourceUrl: ""
+demoUrl: ""
+demoUrlText: ""
+tags: ["desktop", "tauri", "print"]
+galleryImages:
+- src: "https://res.cloudinary.com/setholito/image/upload/c_scale,f_auto,q_90,w_1920/v1/portfolio/shoebox-october.png"
+  alt: "October in the calendar editor, filled with demo photos of a made-up family"
+  sortOrder: 0
+- src: "https://res.cloudinary.com/setholito/image/upload/c_scale,f_auto,q_90,w_1920/v1/portfolio/shoebox-print-pages.png"
+  alt: "The first 16 pages of the exported PDF, with photo and calendar pages in print order"
+  sortOrder: 1
+- src: "https://res.cloudinary.com/setholito/image/upload/c_scale,f_auto,q_90,w_1920/v1/portfolio/shoebox-all-pages.png"
+  alt: "Every page of the year at a glance"
+  sortOrder: 2
+- src: "https://res.cloudinary.com/setholito/image/upload/c_scale,f_auto,q_90,w_1920/v1/portfolio/shoebox-may.png"
+  alt: "May in the Cascade layout, with the photos overlapping like prints on a table"
+  sortOrder: 3
+- src: "https://res.cloudinary.com/setholito/image/upload/c_scale,f_auto,q_90,w_1920/v1/portfolio/shoebox-cover.png"
+  alt: "The calendar's cover, with the year and family name over a photo"
+  sortOrder: 4
+- src: "https://res.cloudinary.com/setholito/image/upload/c_scale,f_auto,q_90,w_1920/v1/portfolio/shoebox-export.png"
+  alt: "The export window, with instructions for the print counter"
+  sortOrder: 5
+createdAt: "2026-12-17"
+hasContent: true
+---
+
+My family has a shared folder of photos, and I wanted a wall calendar out of it. Choosing the pictures is the fun part. Sorting them into months and fitting them onto twelve pages is not.
+
+So Shoebox does that part. Point it at the folder, press one button, and the whole year is laid out. Then you can change whatever you like.
+
+## One button, then you take over
+
+Auto fill reads the date the camera saved in each photo and puts it in that month. It picks a layout to suit how many photos the month has, and gives the biggest spaces to the photos whose shape fits them best. A photo with no date fills in wherever there's room.
+
+After that everything is yours to change. Drag photos around, crop them, or pick another of the 16 layouts. If you've already arranged a few months, it fills only the empty ones. If you don't like the result, one click undoes it.
+
+It's all plain rules. There's no AI in it, because the date on the photo already has the answer.
+
+## The hard part is the paper
+
+A calendar page on a screen is easy. A calendar that still works after someone punches holes in it is not.
+
+- **The order is strange.** In a spiral calendar, January's dates and February's photos are two sides of one sheet. The export puts the pages in that order, so flipping a sheet up shows the next month the right way round.
+- **The spiral needs room.** Every page keeps 5/8 of an inch clear along the edge where the holes go.
+- **Photos have to be sharp.** Each one is cut to its shape and placed at 300 dots per inch.
+- **The print shop needs instructions.** The export window says what to ask for at the counter, including which sheet to check before they run the rest.
+
+## Why it's a desktop app
+
+The photos are already on the computer, and they're our family's. So the app reads them where they are and doesn't upload anything. It watches the folder too, so a photo someone adds shows up by itself.
+
+It's built with Tauri, which pairs a small Rust program with a React interface. Rust handles the folder, the photo dates, and a SQLite file that saves your work as you go. The interface handles everything you can see, including the PDF.
+
+## Where it is now
+
+This is a first version, built in December 2026 for one family. It makes wall calendars, it runs on a Mac, and it isn't available to download. The next test is the real one: printing it, binding it, and finding out what I got wrong.
+
+The people in these pictures don't exist. I generated a stand-in family so ours could stay out of it.
