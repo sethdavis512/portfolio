@@ -13,7 +13,7 @@ export type LabGroup = { title: string; pieces: LabPiece[] };
 export const LAB_URL: string =
     import.meta.env?.VITE_LAB_URL ?? 'https://techwithseth.com/prototypes/ui-lab/';
 
-export const LAB_PIECE_COUNT = 63;
+export const LAB_PIECE_COUNT = 70;
 
 export const labGroups: LabGroup[] = [
     {
@@ -175,6 +175,40 @@ export const labGroups: LabGroup[] = [
                 why: "People play with it, then show it to someone. That's a lot of attention for one small object.",
                 fits: 'Events, sign-up confirmations, and member cards.',
                 source: { label: "Vercel's Ship badge", url: 'https://vercel.com/blog/building-an-interactive-3d-event-badge-with-react-three-fiber' }
+            }
+        ]
+    },
+    {
+        title: 'When motion tells the story',
+        pieces: [
+            {
+                slug: 'chain-reaction',
+                title: 'Chain Reaction',
+                what: 'Fourteen steps set each other off, from a rolling ball to a bell. Drag the bar and the whole machine runs backwards.',
+                why: 'A process is easier to follow when each step visibly causes the next. Being able to stop, slow down, and rewind lets people take it at their own pace.',
+                fits: 'Explaining how something works, onboarding, and launch pages.'
+            },
+            {
+                slug: 'throw-drum',
+                title: 'Throw Drum',
+                what: 'A ring of 36 cards you grab and throw. It always coasts to a stop on a card, and it rearranges into a helix, a globe, or a wall.',
+                why: 'It makes browsing feel like handling something real. Landing on a card every time keeps the fun part from getting in the way.',
+                fits: 'Portfolios, collections, and event line-ups. Not a list people need to search.'
+            },
+            {
+                slug: 'point-swarm',
+                title: 'Point Swarm',
+                what: 'Twenty-six thousand points that turn from a sphere into a knot, a word, and three more shapes, and part around your pointer.',
+                why: 'One moving image can carry several ideas in a row without a cut. Change shape halfway through and the points carry on from where they are, so it never jumps.',
+                fits: 'Launch pages, event screens, and a hero that has to hold attention.',
+                note: 'Needs WebGL.'
+            },
+            {
+                slug: 'handle-with-care',
+                title: 'Handle with Care',
+                what: 'Type that shatters where you press, hangs in slow motion while you hold, and puts itself back together when you let go.',
+                why: 'The break starts where you touch it, so it feels like your doing and never plays the same way twice. That makes a headline worth a second press.',
+                fits: 'A headline worth playing with. One per site is plenty.'
             }
         ]
     }

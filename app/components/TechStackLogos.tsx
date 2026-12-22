@@ -10,6 +10,7 @@ import { D3Logo } from './logos/D3Logo';
 import { DocusaurusLogo } from './logos/DocusaurusLogo';
 import { ElectronLogo } from './logos/ElectronLogo';
 import { GitHubLogo } from './logos/GitHubLogo';
+import { GsapLogo } from './logos/GsapLogo';
 import { JavaScriptLogo } from './logos/JavaScriptLogo';
 import { VueLogo } from './logos/VueLogo';
 import { MCPLogo } from './logos/MCPLogo';
@@ -46,6 +47,7 @@ export type LogoName =
     | 'docusaurus'
     | 'electron'
     | 'github'
+    | 'gsap'
     | 'javascript'
     | 'mcp'
     | 'obsidian'
@@ -140,6 +142,11 @@ export function TechStackLogos({ logos }: TechStackLogosProps) {
             component: (props) => <GitHubLogo {...logoProps} {...props} />,
             title: 'GitHub',
             url: 'https://github.com/'
+        },
+        gsap: {
+            component: (props) => <GsapLogo {...logoProps} {...props} />,
+            title: 'GSAP',
+            url: 'https://gsap.com/'
         },
         javascript: {
             component: (props) => <JavaScriptLogo {...logoProps} {...props} />,
