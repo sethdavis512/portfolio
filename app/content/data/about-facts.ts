@@ -95,7 +95,7 @@ export const aboutFacts: AboutFact[] = [
         "id": "about-fact-10",
         "emoji": "🖨️",
         "title": "3D printing",
-        "content": "Bambu Labs P2S",
+        "content": "Bambu Lab P2S",
         "linkUrl": null,
         "linkExternal": null,
         "sortOrder": 11
