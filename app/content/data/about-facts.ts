@@ -90,5 +90,14 @@ export const aboutFacts: AboutFact[] = [
         "linkUrl": "/truck",
         "linkExternal": "false",
         "sortOrder": 10
+    },
+    {
+        "id": "about-fact-10",
+        "emoji": "🖨️",
+        "title": "3D printing",
+        "content": "Bambu Labs P2S",
+        "linkUrl": null,
+        "linkExternal": null,
+        "sortOrder": 11
     }
 ];
