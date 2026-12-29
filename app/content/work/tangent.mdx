@@ -1,0 +1,40 @@
+---
+title: "Tangent"
+status: "PUBLISHED"
+description: "A Mac app for recording a podcast in turns. Everyone records locally in 24-bit, and the takes meet on a shared timeline where people can react, talk over each other, and cut in."
+cta: "See more"
+sortOrder: -1.75
+heroImage: "https://res.cloudinary.com/setholito/image/upload/c_scale,f_auto,q_90,w_1920/v1/portfolio/tangent-ten-voices.png"
+thumbnailImage: "https://res.cloudinary.com/setholito/image/upload/c_scale,f_auto,q_90,w_1280/v1/portfolio/tangent-ten-voices.png"
+showcaseVideo: "portfolio/showcase/tangent-portfolio-2026-12"
+showcaseCaption: "Playing an episode, changing what a cut-in does, then a ten-voice show. The voices are samples"
+pullQuote: "An interruption is a rule about two clips, so it should never be baked into the audio."
+role: "Solo: product, design, and engineering"
+about: "Tangent is a Tauri app with the audio engine in Rust, the interface in React, and a Bun and Postgres server. Each person's microphone goes to a 24-bit WAV on their own disk while they talk. Recordings travel to everyone else in 4 MiB pieces, each checked against its own SHA-256. The timeline is a shared Yjs document of clips that point into recordings nobody ever edits, so two people can rearrange an episode at once and undo their own changes."
+learned: "The hard part of faking a live conversation is timing. When you react to something, the app has to know the exact moment you heard it, and that is later than the moment it was played. Tangent compares the clock times the speakers and the microphone report for each buffer, places the take from that, and corrects for two devices running at slightly different speeds. The other lesson was to store intent and compute the result: a cut-in is saved as “stop the others here”, and the fade is worked out each time, so moving a clip moves its effect."
+impact: "The parts that must not fail are tested by breaking them. One script kills the real app mid-recording and mid-upload, reopens it, and compares every byte with the copy the other person's app receives. In the automated two-person demo, every clip in the exported tracks sat within a millisecond of where the timeline had it, and the mix came out at -19 LUFS. It's still a prototype: the voices in the footage are samples, and the next test is two real people with real microphones."
+techStack: ["tauri", "typescript", "react", "tailwind", "bun", "postgres"]
+sourceUrl: ""
+demoUrl: ""
+demoUrlText: ""
+tags: ["desktop", "audio", "tauri"]
+galleryImages:
+- src: "https://res.cloudinary.com/setholito/image/upload/c_scale,f_auto,q_90,w_1920/v1/portfolio/tangent-ten-voices.png"
+  alt: "Ten voices on one timeline, each with its own color"
+  sortOrder: 0
+- src: "https://res.cloudinary.com/setholito/image/upload/c_scale,f_auto,q_90,w_1920/v1/portfolio/tangent-people.png"
+  alt: "The list of people on a full ten-person show"
+  sortOrder: 1
+- src: "https://res.cloudinary.com/setholito/image/upload/c_scale,f_auto,q_90,w_1920/v1/portfolio/tangent-overview.png"
+  alt: "A two-person episode, with one speaker stopping while the other cuts in"
+  sortOrder: 2
+- src: "https://res.cloudinary.com/setholito/image/upload/c_scale,f_auto,q_90,w_1920/v1/portfolio/tangent-cut-in.png"
+  alt: "The controls for one clip: volume, fades, and what everyone else does when it starts"
+  sortOrder: 3
+- src: "https://res.cloudinary.com/setholito/image/upload/c_scale,f_auto,q_90,w_1920/v1/portfolio/tangent-reacting.png"
+  alt: "Recording a reaction while the episode plays"
+  sortOrder: 4
+hasContent: false
+createdAt: "2026-12-29T00:00:00.000Z"
+updatedAt: "2026-12-29T00:00:00.000Z"
+---
