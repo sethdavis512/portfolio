@@ -7,12 +7,18 @@ export interface GalleryImage {
 }
 
 export interface WorkExample {
-    /** Cloudinary public ID of the video */
     video: string;
     title: string;
     caption: string;
-    /** The video's aspect ratio, e.g. "1280 / 844" (default 16 / 9) */
     aspect?: string;
+}
+
+export interface WorkEpisode {
+    heading: string;
+    title: string;
+    note: string;
+    audio: string;
+    transcript: { who: string; says: string }[];
 }
 
 export interface WorkFrontmatter {
@@ -23,15 +29,12 @@ export interface WorkFrontmatter {
     sortOrder: number;
     heroImage: string;
     thumbnailImage: string;
-    /** Cloudinary public ID of a record-browser walkthrough, e.g. portfolio/showcase/<slug> */
     showcaseVideo?: string;
-    /** Label under the showcase video (default "Walkthrough of the live site"). */
     showcaseCaption?: string;
-    /** Extra videos of the product at work, shown under "In action". */
+    showcaseSound?: boolean;
+    episode?: WorkEpisode;
     examples?: WorkExample[];
-    /** A line from the write-up set large between the chapters. */
     pullQuote?: string;
-    /** What Seth did on the project, for the fact sheet. */
     role?: string;
     about: string;
     learned: string;

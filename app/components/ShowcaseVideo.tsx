@@ -1,8 +1,9 @@
 import { useCallback, useRef, useState, type ChangeEvent, type Ref, type SyntheticEvent } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Maximize2, Pause, Play, X } from 'lucide-react';
+import { Maximize2, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
 import { cx } from '~/cva.config';
 import { track } from '~/utils/analytics';
+import { pauseOtherSound } from '~/utils/media';
 
 const CLOUDINARY_VIDEO = 'https://res.cloudinary.com/setholito/video/upload';
 
@@ -26,10 +27,11 @@ type HeroProps = {
     placement?: 'walkthrough' | 'example' | 'hero';
     scrubber?: boolean;
     expandable?: boolean;
+    sound?: boolean;
 };
 
 const overlayButtonClassName =
-    'inline-flex size-8 sm:size-10 items-center justify-center rounded-md bg-zinc-950/85 text-white transition-colors hover:bg-zinc-950/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 dark:bg-zinc-950/75 dark:hover:bg-zinc-950/90';
+    'inline-flex h-8 min-w-8 sm:h-10 sm:min-w-10 items-center justify-center rounded-md bg-zinc-950/85 text-white transition-colors hover:bg-zinc-950/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 dark:bg-zinc-950/75 dark:hover:bg-zinc-950/90';
 
 function formatTime(seconds: number) {
     const whole = Math.floor(seconds);
@@ -46,7 +48,8 @@ export function ShowcaseHeroVideo({
     width = 1920,
     placement = 'walkthrough',
     scrubber = false,
-    expandable = false
+    expandable = false,
+    sound = false
 }: HeroProps) {
     const { src, poster } = showcaseVideoUrls(publicId, width);
     const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -55,6 +58,8 @@ export function ShowcaseHeroVideo({
     const [currentTime, setCurrentTime] = useState(0);
     const [duration, setDuration] = useState(0);
     const [expanded, setExpanded] = useState(false);
+    const [audible, setAudible] = useState(false);
+    const heard = useRef(false);
     const resumeAfterExpand = useRef(false);
     const expandButtonRef = useRef<HTMLButtonElement | null>(null);
     const started = useRef(false);
@@ -67,8 +72,9 @@ export function ShowcaseHeroVideo({
         return video.duration ? Math.round((video.currentTime / video.duration) * 100) : 0;
     }
 
-    function handlePlay() {
+    function handlePlay(event: SyntheticEvent<HTMLVideoElement>) {
         setPlaying(true);
+        if (!event.currentTarget.muted) pauseOtherSound(event.currentTarget);
         if (started.current) return;
         started.current = true;
         track('showcase_video_started', {
@@ -101,6 +107,7 @@ export function ShowcaseHeroVideo({
         }
         const observer = new IntersectionObserver(
             function ([entry]) {
+                if (!video.muted) return;
                 if (entry.isIntersecting && !pausedByUser.current) {
                     video.play().catch(function () {});
                 } else {
@@ -133,6 +140,28 @@ export function ShowcaseHeroVideo({
             video.pause();
         }
     }
+
+    function handleSound() {
+        const video = videoRef.current;
+        if (!video) return;
+        video.muted = !video.muted;
+        track('showcase_video_sound_toggled', {
+            ...eventProps,
+            sound: video.muted ? 'off' : 'on',
+            percent: percentWatched(video)
+        });
+        if (video.muted) return;
+        if (!heard.current) {
+            heard.current = true;
+            video.currentTime = 0;
+            lastTime.current = 0;
+        }
+        pauseOtherSound(video);
+        pausedByUser.current = false;
+        userPlayed.current = true;
+        video.play().catch(function () {});
+    }
+
     function handleSeek(event: ChangeEvent<HTMLInputElement>) {
         const video = videoRef.current;
         if (!video) return;
@@ -184,11 +213,14 @@ export function ShowcaseHeroVideo({
                 className="w-full h-full object-cover"
                 src={src}
                 poster={poster}
-                muted
-                loop
+                muted={!audible}
+                loop={!audible}
                 playsInline
                 preload="metadata"
                 aria-label={`${title} walkthrough video`}
+                onVolumeChange={function (event) {
+                    setAudible(!event.currentTarget.muted);
+                }}
                 onPlay={handlePlay}
                 onTimeUpdate={handleTimeUpdate}
                 onDurationChange={function (event) {
@@ -214,6 +246,20 @@ export function ShowcaseHeroVideo({
                 </div>
             )}
             <div className="absolute top-2 right-2 flex gap-2 sm:top-3 sm:right-3">
+                {sound && (
+                    <button
+                        type="button"
+                        onClick={handleSound}
+                        className={cx(overlayButtonClassName, 'gap-2 px-3 text-sm font-medium')}
+                    >
+                        {audible ? (
+                            <Volume2 className="size-4" aria-hidden="true" />
+                        ) : (
+                            <VolumeX className="size-4" aria-hidden="true" />
+                        )}
+                        {audible ? 'Turn sound off' : 'Turn sound on'}
+                    </button>
+                )}
                 {expandable && (
                     <button
                         ref={expandButtonRef}
@@ -243,6 +289,7 @@ export function ShowcaseHeroVideo({
                     src={src}
                     title={title}
                     startTime={currentTime}
+                    sound={sound}
                     onClose={handleCollapse}
                 />
             )}
@@ -254,10 +301,11 @@ type ExpandedVideoProps = {
     src: string;
     title: string;
     startTime: number;
+    sound: boolean;
     onClose: (time: number) => void;
 };
 
-function ExpandedVideo({ src, title, startTime, onClose }: ExpandedVideoProps) {
+function ExpandedVideo({ src, title, startTime, sound, onClose }: ExpandedVideoProps) {
     const videoRef = useRef<HTMLVideoElement | null>(null);
 
     function handleOpenChange(open: boolean) {
@@ -292,8 +340,11 @@ function ExpandedVideo({ src, title, startTime, onClose }: ExpandedVideoProps) {
                         src={src}
                         controls
                         autoPlay
-                        muted
+                        muted={!sound}
                         playsInline
+                        onPlay={function (event) {
+                            if (sound) pauseOtherSound(event.currentTarget);
+                        }}
                         aria-label={`${title} video`}
                         onLoadedMetadata={function (event) {
                             event.currentTarget.currentTime = startTime;

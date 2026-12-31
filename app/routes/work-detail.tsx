@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link, redirect } from 'react-router';
 import { MdxContent } from '~/components/MdxContent';
+import { EpisodeAudio } from '~/components/EpisodeAudio';
 import { ShowcaseHeroVideo } from '~/components/ShowcaseVideo';
 import { HiringCallToAction } from '~/components/HiringCallToAction';
 import { HeroImage } from '~/components/HeroImage';
@@ -293,6 +294,8 @@ function WorkLayout({
                         key={work.showcaseVideo}
                         publicId={work.showcaseVideo}
                         title={work.title}
+                        sound={work.showcaseSound}
+                        expandable={work.showcaseSound}
                     />
                     <figcaption className="mt-3 text-zinc-400">
                         {work.showcaseCaption || 'Walkthrough of the live site'}. Recorded with an
@@ -312,6 +315,8 @@ function WorkLayout({
                     />
                 )
             )}
+
+            {work.episode && <EpisodeAudio episode={work.episode} workSlug={work.slug} />}
 
             <div className="space-y-14 py-20 sm:py-28">
                 {hasContent && workModule ? (
