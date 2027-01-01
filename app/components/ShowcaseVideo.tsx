@@ -9,8 +9,8 @@ const CLOUDINARY_VIDEO = 'https://res.cloudinary.com/setholito/video/upload';
 
 export function showcaseVideoUrls(publicId: string, width: number) {
     return {
-        src: `${CLOUDINARY_VIDEO}/f_auto,q_auto,c_scale,w_${width}/v1/${publicId}.mp4`,
-        poster: `${CLOUDINARY_VIDEO}/so_1,f_auto,q_auto,c_scale,w_${width}/v1/${publicId}.jpg`
+        src: `${CLOUDINARY_VIDEO}/v1/${publicId}.mp4`,
+        poster: `${CLOUDINARY_VIDEO}/so_1,f_jpg,q_auto,c_scale,w_${width}/v1/${publicId}.jpg`
     };
 }
 
